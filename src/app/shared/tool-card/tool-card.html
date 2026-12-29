@@ -1,0 +1,21 @@
+<ng-template #body>
+  <span class="flex size-11 items-center justify-center rounded-xl text-white" [class]="tool().color">
+    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path [attr.d]="tool().icon" />
+    </svg>
+  </span>
+  <span class="font-semibold">{{ tool().title }}</span>
+  <span class="text-sm text-slate-500">{{ tool().desc }}</span>
+</ng-template>
+
+@if (tool().ready) {
+  <a [routerLink]="tool().route"
+     class="flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-blue-500 hover:shadow-lg">
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+} @else {
+  <div class="relative flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <span class="absolute right-3 top-3 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">Soon</span>
+    <ng-container [ngTemplateOutlet]="body" />
+  </div>
+}
